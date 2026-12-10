@@ -40,7 +40,10 @@ jobs:
       - name: Grant permission to Maven Wrapper
         run: chmod +x mvnw
 
-      - name: Build and test application
-        run: ./mvnw -B verify
+      - name: Run tests
+        run: ./mvnw -B test
+
+      - name: Build application
+        run: ./mvnw -B package -DskipTests
 # Test 
 # Why is this not pushed to GitHub???
