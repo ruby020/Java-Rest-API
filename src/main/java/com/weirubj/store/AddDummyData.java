@@ -1,5 +1,6 @@
 package com.weirubj.store;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import org.springframework.boot.CommandLineRunner;
@@ -24,7 +25,7 @@ public class AddDummyData implements CommandLineRunner {
 	public void run(String... args) {
 		
 		// Adding two books and two customers to the DB for testing
-		if (books.count() == 0) {
+		/*if (books.count() == 0) {
 			books.saveAll(List.of(book("Of Mice and Men", "John Steinbeck", 1937, 19.99, 10),
 					book("East of Eden", "John Steinbeck", 1952, 24.99, 5)));
 		}
@@ -32,12 +33,12 @@ public class AddDummyData implements CommandLineRunner {
 		if (customers.count() == 0) {
 			customers.saveAll(List.of(customer("Aaron", "Pierre", "aaron-pierre@gmail.com", "20 7734 8220", "London"),
 					customer("Mads", "Mikkelsen", "mads-mikkelsen@gmail.com", "29 88 59 33", "Copenhagen")));
-		}
+		}*/
 	}
 
 	// Helper function
-	private Book book(String title, String author, int year, double price, int stock) {
-		Book book = new Book();
+	private Book book(String title, String author, int year, BigDecimal price, int stock) {
+		Book book = new Book(title, author, year, price, stock);
 
 		book.setTitle(title);
 		book.setAuthor(author);

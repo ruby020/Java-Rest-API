@@ -1,19 +1,42 @@
 package com.weirubj.store.model;
 
+import java.math.BigDecimal;
+
 import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 
 @Entity
+@Table(name = "books")
 public class Book {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
+	
+	@Column(nullable = false, length = 256)
 	private String title;
+	
+	@Column(nullable = false, length = 256)
 	private String author;
-	private int publicationYear;
-	private double price;
-	private int stock;
+	
+	@Column(nullable = false)
+	private Integer publicationYear;
+	
+	@Column(nullable = false, precision = 10, scale = 2)
+	private BigDecimal price;
+	
+	@Column(nullable = false)
+	private Integer stock;
+	
+	@Column(name = "image_url", length = 1000)
+	private String imageUrl;
 
-	public Book() {
+	public Book(String title, String author, Integer publicationYear, BigDecimal price, Integer stock) {
+		this.title = title;
+		this.author = author;
+		this.publicationYear = publicationYear;
+		this.price = price;
+		this.stock = stock;
 	}
 
 	public Long getId() {
@@ -48,11 +71,11 @@ public class Book {
 		this.publicationYear = publicationYear;
 	}
 
-	public double getPrice() {
+	public BigDecimal getPrice() {
 		return price;
 	}
 
-	public void setPrice(double price) {
+	public void setPrice(BigDecimal price) {
 		this.price = price;
 	}
 
@@ -62,5 +85,13 @@ public class Book {
 
 	public void setStock(int stock) {
 		this.stock = stock;
+	}
+	
+	public String getImageUrl() {
+		return imageUrl;
+	}
+	
+	public void setImageUrl(String imageUrl) {
+		this.imageUrl = imageUrl;
 	}
 }
