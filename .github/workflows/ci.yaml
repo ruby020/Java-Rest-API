@@ -45,5 +45,9 @@ jobs:
 
       - name: Build application
         run: ./mvnw -B package -DskipTests
+        
+        - name: Build Docker image
+        run: docker build -t book-backend:latest .
+
 # Test 
 # Why is this not pushed to GitHub???
