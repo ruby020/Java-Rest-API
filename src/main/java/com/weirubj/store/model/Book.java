@@ -13,20 +13,20 @@ public class Book {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	
-	@Column(nullable = false, length = 256)
+	@Column(nullable = false, length = 200)
 	private String title;
 	
-	@Column(nullable = false, length = 256)
+	@Column(nullable = false, length = 150)
 	private String author;
 	
-	@Column(nullable = false)
-	private Integer publicationYear;
+	@Column(nullable = true)
+	private Integer publicationYear = 0;
 	
 	@Column(nullable = false, precision = 10, scale = 2)
 	private BigDecimal price;
 	
-	@Column(nullable = false)
-	private Integer stock;
+	@Column(nullable = true)
+	private Integer stock = 0;
 	
 	@Column(name = "image_url", length = 1000)
 	private String imageUrl;
@@ -67,11 +67,11 @@ public class Book {
 		this.author = author;
 	}
 
-	public int getPublicationYear() {
+	public Integer getPublicationYear() {
 		return publicationYear;
 	}
 
-	public void setPublicationYear(int publicationYear) {
+	public void setPublicationYear(Integer publicationYear) {
 		this.publicationYear = publicationYear;
 	}
 
@@ -83,11 +83,11 @@ public class Book {
 		this.price = price;
 	}
 
-	public int getStock() {
+	public Integer getStock() {
 		return stock;
 	}
 
-	public void setStock(int stock) {
+	public void setStock(Integer stock) {
 		this.stock = stock;
 	}
 	
