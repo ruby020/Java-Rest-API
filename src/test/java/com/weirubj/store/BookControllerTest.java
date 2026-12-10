@@ -8,6 +8,9 @@ import org.junit.jupiter.api.Test;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+import java.math.BigDecimal;
+import java.math.BigInteger;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
@@ -44,7 +47,7 @@ class BookControllerTest {
 		book.setTitle("Of Mice and Men");
 		book.setAuthor("John Steinbeck");
 		book.setPublicationYear(1937);
-		book.setPrice(19.99);
+		book.setPrice(new BigDecimal("19.99"));
 		book.setStock(10);
 		
 		return book;

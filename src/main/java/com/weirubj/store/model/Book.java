@@ -31,6 +31,10 @@ public class Book {
 	@Column(name = "image_url", length = 1000)
 	private String imageUrl;
 
+	public Book() {
+		
+	}
+	
 	public Book(String title, String author, Integer publicationYear, BigDecimal price, Integer stock) {
 		this.title = title;
 		this.author = author;
