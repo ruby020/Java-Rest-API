@@ -59,7 +59,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build Docker image
-        run: docker build -t book-backend:latest .
+        run: docker build -t ghcr.io/ruby020/cweb-docker-book-backend:latest .
 
       - name: Push Docker image
         if: github.event_name == 'push'
